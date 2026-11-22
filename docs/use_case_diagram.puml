@@ -2,39 +2,39 @@
 left to right direction
 skinparam packageStyle rectangle
 
-actor "Guest (ผู้เยี่ยมชม)" as g
-actor "Player (ผู้เล่น)" as p
-actor "Team Leader (หัวหน้าทีม)" as tl
-actor "Admin (ผู้ดูแลระบบ)" as a
+actor "Guest" as g
+actor "Player" as p
+actor "Team Leader" as tl
+actor "Admin" as a
 
 p -|> g
 tl -|> p
 a -|> p
 
-package "การจัดการผู้ใช้ (User Management)" {
-    usecase "สมัครสมาชิก (Register)" as UC1
-    usecase "เข้าสู่ระบบ (Login)" as UC2
-    usecase "ดูโปรไฟล์ (View Profile)" as UC3
-    usecase "ออกจากระบบ (Logout)" as UC4
+package "User Management" {
+    usecase "Register" as UC1
+    usecase "Login" as UC2
+    usecase "View Profile" as UC3
+    usecase "Logout" as UC4
 }
 
-package "การจัดการทีม (Team Management)" {
-    usecase "สร้างทีม (Create Team)" as UC5
-    usecase "เข้าร่วมทีม (Join Team)" as UC6
-    usecase "ดูรายชื่อทีม (View Teams)" as UC7
-    usecase "ลบทีม (Delete Team)" as UC8
+package "Team Management" {
+    usecase "Create Team" as UC5
+    usecase "Join Team" as UC6
+    usecase "View Teams" as UC7
+    usecase "Delete Team" as UC8
 }
 
-package "การจัดการการแข่งขัน (Tournament Management)" {
-    usecase "ดูรายการแข่งขัน (View Tournament List)" as UC9
-    usecase "ดูรายละเอียดการแข่งขัน (View Tournament Details)" as UC10
-    usecase "ดูตารางแข่ง/คะแนน (View Bracket/Standings)" as UC11
-    usecase "สมัครแข่ง (Register Team for Tournament)" as UC12
-    usecase "สร้างการแข่งขัน (Create Tournament)" as UC13
-    usecase "เริ่มการแข่งขัน/จัดตาราง (Start Tournament)" as UC14
-    usecase "บันทึกผลการแข่งขัน (Update Scores)" as UC15
-    usecase "แก้ไขคะแนน (Manual Override)" as UC16
-    usecase "สลับทีม (Swap Teams)" as UC17
+package "Tournament Management" {
+    usecase "View Tournament List" as UC9
+    usecase "View Tournament Details" as UC10
+    usecase "View Bracket / Standings" as UC11
+    usecase "Register Team for Tournament" as UC12
+    usecase "Create Tournament" as UC13
+    usecase "Start Tournament" as UC14
+    usecase "Update Scores" as UC15
+    usecase "Manual Override Standings" as UC16
+    usecase "Swap Teams" as UC17
 }
 
 g --> UC1
