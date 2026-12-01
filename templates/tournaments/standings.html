@@ -4,209 +4,446 @@
 {% block title %}{{ tournament.name }} - Standings{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-10 col-md-10 col-lg-8 col-xl-7">
-            <!-- Header Section -->
-            <div class="standings-card mb-4"
-                style="border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-                <div class="card-header p-4 p-md-5 d-flex justify-content-between align-items-center flex-wrap gap-3"
-                    style="background: linear-gradient(135deg, #3b3b6d 0%, #1a1a2e 100%); border-bottom: none;">
-                    <h2 class="m-0 text-white fw-bold d-inline-flex align-items-center gap-3"
-                        style="font-size: 2rem; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
-                        <i class="fas fa-trophy" style="color: #ffd700;"></i> ตารางสรุปคะแนน
-                    </h2>
+<div class="standings-page">
+    <div class="standings-container">
+        <!-- Header Section -->
+        <div class="standings-card">
+            <div class="standings-header">
+                <h2 class="standings-title">
+                    <i class="fas fa-trophy" style="color: #ffd700;"></i>
+                    <span>ตารางสรุปคะแนน</span>
+                </h2>
 
-                    {% if user == tournament.created_by or user.is_superuser %}
-                    <a href="{% url 'manage_matches' tournament.pk %}" class="btn btn-warning px-4 py-2 fw-bold me-2"
-                        style="border-radius: 30px; box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);">
-                        <i class="fas fa-edit me-2"></i> จัดการผลแข่ง
+                {% if user == tournament.created_by or user.is_superuser %}
+                <div class="standings-actions">
+                    <a href="{% url 'manage_matches' tournament.pk %}" class="standings-btn standings-btn-warning">
+                        <i class="fas fa-edit"></i> จัดการผลแข่ง
                     </a>
-                    <a href="{% url 'manage_standings' tournament.pk %}" class="btn btn-primary px-4 py-2 fw-bold"
-                        style="border-radius: 30px; box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4);">
-                        <i class="fas fa-table me-2"></i> จัดการตาราง
+                    <a href="{% url 'manage_standings' tournament.pk %}" class="standings-btn standings-btn-primary">
+                        <i class="fas fa-table"></i> จัดการตาราง
                     </a>
-                    {% endif %}
                 </div>
+                {% endif %}
+            </div>
 
-                <div class="card-body p-0" style="background-color: #232332;">
-                    {% if is_admin %}
-                    <form method="post">
-                        {% csrf_token %}
-                        {% endif %}
+            <div class="standings-body">
+                {% if is_admin %}
+                <form method="post">
+                    {% csrf_token %}
+                    {% endif %}
 
-                        <div class="table-responsive">
-                            <table class="table mb-0 text-white" style="border-collapse: separate; border-spacing: 0;">
-                                <thead>
-                                    <tr style="background-color: #1e1e2d;">
-                                        <th class="py-4 text-center fw-bold align-middle"
-                                            style="width: 80px; font-size: 1rem; color: #8f90a6; border-bottom: 2px solid #38384a;">
-                                            อันดับ</th>
-                                        <th class="py-4 fw-bold align-middle"
-                                            style="font-size: 1rem; color: #8f90a6; border-bottom: 2px solid #38384a;">
-                                            ชื่อทีม</th>
-                                        <th class="py-4 text-center fw-bold align-middle"
-                                            style="width: 80px; font-size: 1rem; color: #8f90a6; border-bottom: 2px solid #38384a;">
-                                            แข่ง</th>
-                                        <th class="py-4 text-center fw-bold text-success align-middle"
-                                            style="width: 80px; font-size: 1rem; border-bottom: 2px solid #38384a;">
-                                            ชนะ
-                                        </th>
-                                        <th class="py-4 text-center fw-bold text-danger align-middle"
-                                            style="width: 80px; font-size: 1rem; border-bottom: 2px solid #38384a;">
-                                            แพ้
-                                        </th>
-                                        <th class="py-4 text-center fw-bold text-info align-middle"
-                                            style="width: 80px; font-size: 1rem; border-bottom: 2px solid #38384a;">
-                                            Score
-                                        </th>
-                                        <th class="py-4 text-center fw-bold align-middle"
-                                            style="width: 100px; font-size: 1rem; color: #ffd700; border-bottom: 2px solid #38384a;">
-                                            Points</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {% for row in standings %}
-                                    <tr style="transition: all 0.3s ease;" class="align-middle">
-                                        <td class="py-3 text-center fw-bold position-relative align-middle"
-                                            style="font-size: 1.2rem; border-bottom: 1px solid #2d2d3d; {% if forloop.first %}color: #ffd700; font-size: 1.4rem;{% else %}color: #fff;{% endif %}">
-                                            {% if forloop.first %}
-                                            <div
-                                                style="position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background-color: #ffd700;">
+                    <div class="table-responsive" style="margin-bottom: 0;">
+                        <table class="standings-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-rank">อันดับ</th>
+                                    <th class="col-team">ชื่อทีม</th>
+                                    <th class="col-stat">แข่ง</th>
+                                    <th class="col-stat text-win">ชนะ</th>
+                                    <th class="col-stat text-loss">แพ้</th>
+                                    <th class="col-stat text-score">Score</th>
+                                    <th class="col-points">Points</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in standings %}
+                                <tr class="standings-row {% if forloop.first %}is-first{% endif %}">
+                                    <td class="cell-rank">
+                                        {% if forloop.first %}
+                                        <span class="first-rank-bar"></span>
+                                        {% endif %}
+                                        <span class="rank-num">{{ row.rank }}</span>
+                                    </td>
+                                    <td class="cell-team">
+                                        <div class="team-info">
+                                            {% if row.team.logo_url %}
+                                            <img src="{{ row.team.logo_url }}" alt="" class="team-avatar">
+                                            {% else %}
+                                            <div class="team-avatar team-avatar-fallback">
+                                                {{ row.team.name|slice:":2"|upper }}
                                             </div>
                                             {% endif %}
-                                            {{ row.rank }}
-                                        </td>
-                                        <td class="py-3 align-middle" style="border-bottom: 1px solid #2d2d3d;">
-                                            <div class="d-flex align-items-center gap-3 flex-nowrap">
-                                                {% if row.team.logo_url %}
-                                                <img src="{{ row.team.logo_url }}" alt=""
-                                                    class="rounded-circle shadow-sm flex-shrink-0"
-                                                    style="width: 48px; height: 48px; object-fit: cover; border: 2px solid {% if forloop.first %}#ffd700{% else %}#444{% endif %};">
-                                                {% else %}
-                                                <div class="rounded-circle d-flex align-items-center justify-content-center shadow-sm flex-shrink-0"
-                                                    style="width: 48px; height: 48px; background: #333; color: #aaa; font-weight: bold; font-size: 1rem; border: 2px solid {% if forloop.first %}#ffd700{% else %}#444{% endif %};">
-                                                    {{ row.team.name|slice:":2"|upper }}
-                                                </div>
-                                                {% endif %}
 
-                                                {% if is_admin %}
-                                                <div class="d-flex align-items-center flex-grow-1">
-                                                    <input type="text" name="team_name_{{ row.reg_id }}"
-                                                        value="{{ row.team.name }}"
-                                                        class="form-control form-control-sm bg-dark text-white border-secondary fw-bold"
-                                                        style="min-width: 150px;">
-                                                    {% if row.status != 'approved' %}
-                                                    <span class="badge bg-warning text-dark ms-2"
-                                                        style="font-size:0.6rem;">Pending</span>
-                                                    {% endif %}
-                                                </div>
-                                                {% else %}
-                                                <span class="fw-bold text-truncate" style="font-size: 1.1rem; max-width: 200px;">
-                                                    {{ row.team.name }}
-                                                    {% if row.status != 'approved' %}
-                                                    <span class="badge bg-warning text-dark ms-2"
-                                                        style="font-size:0.6rem;">Pending</span>
-                                                    {% endif %}
-                                                </span>
+                                            {% if is_admin %}
+                                            <div class="team-name-edit">
+                                                <input type="text" name="team_name_{{ row.reg_id }}"
+                                                    value="{{ row.team.name }}"
+                                                    class="standings-input standings-input-text">
+                                                {% if row.status != 'approved' %}
+                                                <span class="status-pill-pending">Pending</span>
                                                 {% endif %}
                                             </div>
-                                        </td>
-                                        {% if is_admin %}
-                                        <td class="py-3 text-center align-middle" style="border-bottom: 1px solid #2d2d3d;">
-                                            <input type="number" name="played_{{ row.reg_id }}"
-                                                value="{% if row.is_manual %}{{ row.played }}{% endif %}"
-                                                placeholder="{{ row.played }}"
-                                                class="form-control form-control-sm text-center bg-dark text-white border-secondary"
-                                                style="width: 70px; margin: 0 auto;">
-                                        </td>
-                                        <td class="py-3 text-center align-middle" style="border-bottom: 1px solid #2d2d3d;">
-                                            <input type="number" name="won_{{ row.reg_id }}"
-                                                value="{% if row.is_manual %}{{ row.won }}{% endif %}"
-                                                placeholder="{{ row.won }}"
-                                                class="form-control form-control-sm text-center bg-dark text-white border-secondary"
-                                                style="width: 70px; margin: 0 auto;">
-                                        </td>
-                                        <td class="py-3 text-center align-middle" style="border-bottom: 1px solid #2d2d3d;">
-                                            <input type="number" name="lost_{{ row.reg_id }}"
-                                                value="{% if row.is_manual %}{{ row.lost }}{% endif %}"
-                                                placeholder="{{ row.lost }}"
-                                                class="form-control form-control-sm text-center bg-dark text-white border-secondary"
-                                                style="width: 70px; margin: 0 auto;">
-                                        </td>
-                                        <td class="py-3 text-center align-middle" style="border-bottom: 1px solid #2d2d3d;">
-                                            <input type="number" name="score_{{ row.reg_id }}"
-                                                value="{% if row.is_manual %}{{ row.score }}{% endif %}"
-                                                placeholder="{{ row.score }}"
-                                                class="form-control form-control-sm text-center bg-dark text-white border-secondary"
-                                                style="width: 70px; margin: 0 auto;">
-                                        </td>
-                                        <td class="py-3 text-center align-middle" style="border-bottom: 1px solid #2d2d3d;">
-                                            <input type="number" name="points_{{ row.reg_id }}"
-                                                value="{% if row.is_manual %}{{ row.points }}{% endif %}"
-                                                placeholder="{{ row.points }}"
-                                                class="form-control form-control-sm text-center bg-dark text-warning border-warning"
-                                                style="width: 70px; margin: 0 auto;">
-                                        </td>
-                                        {% else %}
-                                        <td class="py-3 text-center align-middle"
-                                            style="font-size: 1.2rem; color: #ccc; border-bottom: 1px solid #2d2d3d;">
-                                            {{ row.played }}
-                                        </td>
-                                        <td class="py-3 text-center fw-bold text-success align-middle"
-                                            style="font-size: 1.2rem; border-bottom: 1px solid #2d2d3d;">
-                                            {{ row.won }}
-                                        </td>
-                                        <td class="py-3 text-center fw-bold text-danger align-middle"
-                                            style="font-size: 1.2rem; border-bottom: 1px solid #2d2d3d;">
-                                            {{ row.lost }}
-                                        </td>
-                                        <td class="py-3 text-center fw-bold text-info align-middle"
-                                            style="font-size: 1.2rem; border-bottom: 1px solid #2d2d3d;">
-                                            {{ row.score }}
-                                        </td>
-                                        <td class="py-3 text-center fw-bold align-middle"
-                                            style="font-size: 1.4rem; color: #ffd700; border-bottom: 1px solid #2d2d3d; text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);">
-                                            {{ row.points }}
-                                        </td>
-                                        {% endif %}
-                                    </tr>
-                                    {% empty %}
-                                    <tr>
-                                        <td colspan="7" class="text-center py-5 text-muted" style="font-size: 1.2rem;">
-                                            <i class="fas fa-info-circle mb-3 d-block" style="font-size: 2rem;"></i>
-                                            ยังไม่มีข้อมูลการแข่งขัน
-                                        </td>
-                                    </tr>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
-                        {% if is_admin %}
-                        <div class="p-3 text-end bg-dark border-top border-secondary">
-                            <button type="submit" class="btn btn-primary fw-bold px-4">
-                                <i class="fas fa-save me-2"></i> บันทึกตารางคะแนน
-                            </button>
-                        </div>
-                    </form>
-                    {% endif %}
-                </div>
+                                            {% else %}
+                                            <span class="team-name-text">
+                                                {{ row.team.name }}
+                                                {% if row.status != 'approved' %}
+                                                <span class="status-pill-pending">Pending</span>
+                                                {% endif %}
+                                            </span>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                    {% if is_admin %}
+                                    <td class="cell-stat">
+                                        <input type="number" name="played_{{ row.reg_id }}"
+                                            value="{% if row.is_manual %}{{ row.played }}{% endif %}"
+                                            placeholder="{{ row.played }}"
+                                            class="standings-input standings-input-num">
+                                    </td>
+                                    <td class="cell-stat">
+                                        <input type="number" name="won_{{ row.reg_id }}"
+                                            value="{% if row.is_manual %}{{ row.won }}{% endif %}"
+                                            placeholder="{{ row.won }}"
+                                            class="standings-input standings-input-num">
+                                    </td>
+                                    <td class="cell-stat">
+                                        <input type="number" name="lost_{{ row.reg_id }}"
+                                            value="{% if row.is_manual %}{{ row.lost }}{% endif %}"
+                                            placeholder="{{ row.lost }}"
+                                            class="standings-input standings-input-num">
+                                    </td>
+                                    <td class="cell-stat">
+                                        <input type="number" name="score_{{ row.reg_id }}"
+                                            value="{% if row.is_manual %}{{ row.score }}{% endif %}"
+                                            placeholder="{{ row.score }}"
+                                            class="standings-input standings-input-num">
+                                    </td>
+                                    <td class="cell-stat">
+                                        <input type="number" name="points_{{ row.reg_id }}"
+                                            value="{% if row.is_manual %}{{ row.points }}{% endif %}"
+                                            placeholder="{{ row.points }}"
+                                            class="standings-input standings-input-num standings-input-points">
+                                    </td>
+                                    {% else %}
+                                    <td class="cell-stat val-played">{{ row.played }}</td>
+                                    <td class="cell-stat val-won">{{ row.won }}</td>
+                                    <td class="cell-stat val-lost">{{ row.lost }}</td>
+                                    <td class="cell-stat val-score">{{ row.score }}</td>
+                                    <td class="cell-stat val-points">{{ row.points }}</td>
+                                    {% endif %}
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="7" class="standings-empty">
+                                        <i class="fas fa-info-circle"></i>
+                                        <div>ยังไม่มีข้อมูลการแข่งขัน</div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% if is_admin %}
+                    <div class="standings-footer">
+                        <button type="submit" class="standings-btn standings-btn-primary">
+                            <i class="fas fa-save"></i> บันทึกตารางคะแนน
+                        </button>
+                    </div>
+                </form>
+                {% endif %}
             </div>
         </div>
     </div>
 </div>
 
 <style>
-    .table-hover tbody tr:hover {
-        background-color: rgba(255, 255, 255, 0.05);
-        transform: scale(1.005);
-        z-index: 10;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    .standings-page {
+        padding: 40px 20px;
+        min-height: calc(100vh - 180px);
     }
 
-    /* Better styling for the first row */
-    tbody tr:first-child {
-        background: linear-gradient(90deg, rgba(255, 215, 0, 0.05) 0%, rgba(35, 35, 50, 0) 100%);
+    .standings-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .standings-card {
+        border-radius: 16px;
+        overflow: hidden;
+        background-color: #232332;
+        border: 1px solid #2f334d;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .standings-header {
+        background: linear-gradient(135deg, #3b3b6d 0%, #1a1a2e 100%);
+        padding: 24px 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .standings-title {
+        margin: 0;
+        color: #ffffff;
+        font-size: 1.75rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .standings-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .standings-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 0.92rem;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .standings-btn:hover {
+        transform: translateY(-1px);
+        opacity: 0.95;
+    }
+
+    .standings-btn-warning {
+        background: linear-gradient(135deg, #ffc107, #fd7e14);
+        color: #111111;
+        box-shadow: 0 4px 15px rgba(255, 193, 7, 0.35);
+    }
+
+    .standings-btn-primary {
+        background: linear-gradient(135deg, #0d6efd, #0a58ca);
+        color: #ffffff;
+        box-shadow: 0 4px 15px rgba(13, 110, 253, 0.35);
+    }
+
+    .standings-table {
+        width: 100%;
+        border-collapse: collapse;
+        color: #ffffff;
+    }
+
+    .standings-table thead tr {
+        background-color: #1e1e2d;
+    }
+
+    .standings-table th {
+        padding: 18px 14px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #9da0b8;
+        border-bottom: 2px solid #38384a;
+        white-space: nowrap;
+    }
+
+    .col-rank {
+        width: 90px;
+        text-align: center;
+        padding-left: 22px !important;
+    }
+
+    .col-team {
+        text-align: left;
+        min-width: 200px;
+    }
+
+    .col-stat {
+        width: 90px;
+        text-align: center;
+    }
+
+    .col-points {
+        width: 110px;
+        text-align: center;
+        color: #ffd700 !important;
+    }
+
+    .text-win { color: #28c76f !important; }
+    .text-loss { color: #ea5455 !important; }
+    .text-score { color: #00cfe8 !important; }
+
+    .standings-row {
+        transition: background-color 0.2s ease;
+    }
+
+    .standings-row:hover {
+        background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .standings-row.is-first {
+        background: linear-gradient(90deg, rgba(255, 215, 0, 0.08) 0%, rgba(35, 35, 50, 0) 100%);
+    }
+
+    .standings-table td {
+        padding: 16px 14px;
+        border-bottom: 1px solid #2d2d3d;
+        vertical-align: middle;
+    }
+
+    .cell-rank {
+        position: relative;
+        text-align: center;
+        padding-left: 22px !important;
+        font-weight: 700;
+        font-size: 1.15rem;
+        color: #ffffff;
+    }
+
+    .standings-row.is-first .cell-rank {
+        color: #ffd700;
+        font-size: 1.35rem;
+    }
+
+    .first-rank-bar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 6px;
+        background-color: #ffd700;
+    }
+
+    .team-info {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .team-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+        border: 2px solid #444968;
+    }
+
+    .standings-row.is-first .team-avatar {
+        border-color: #ffd700;
+    }
+
+    .team-avatar-fallback {
+        background: #2f3349;
+        color: #b8bdd4;
+        font-weight: 700;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .team-name-text {
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .team-name-edit {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 1;
+    }
+
+    .status-pill-pending {
+        background: #ffc107;
+        color: #111111;
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+    }
+
+    .cell-stat {
+        text-align: center;
+        font-size: 1.15rem;
+    }
+
+    .val-played { color: #cccccc; }
+    .val-won { color: #28c76f; font-weight: 700; }
+    .val-lost { color: #ea5455; font-weight: 700; }
+    .val-score { color: #00cfe8; font-weight: 700; }
+    .val-points {
+        color: #ffd700;
+        font-weight: 700;
+        font-size: 1.3rem;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+
+    .standings-input {
+        padding: 6px 10px !important;
+        font-size: 0.95rem !important;
+        border-radius: 6px !important;
+    }
+
+    .standings-input-text {
+        min-width: 150px;
+        font-weight: 700;
+    }
+
+    .standings-input-num {
+        width: 72px;
+        text-align: center;
+        margin: 0 auto;
+    }
+
+    .standings-input-points {
+        color: #ffd700 !important;
+        border-color: #ffd700 !important;
+    }
+
+    .standings-empty {
+        text-align: center;
+        padding: 48px 20px !important;
+        color: #8f90a6;
+        font-size: 1.1rem;
+    }
+
+    .standings-empty i {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .standings-footer {
+        padding: 16px 24px;
+        text-align: right;
+        background-color: #1a1a28;
+        border-top: 1px solid #38384a;
+    }
+
+    @media (max-width: 768px) {
+        .standings-page {
+            padding: 20px 12px;
+        }
+
+        .standings-header {
+            padding: 18px 16px;
+        }
+
+        .standings-title {
+            font-size: 1.35rem;
+        }
+
+        .standings-table th,
+        .standings-table td {
+            padding: 12px 10px;
+        }
+
+        .col-rank,
+        .cell-rank {
+            padding-left: 18px !important;
+        }
     }
 </style>
 

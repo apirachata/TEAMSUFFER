@@ -16,17 +16,16 @@
         <div class="form-section">
             <h3><i class="fas fa-info-circle"></i> ข้อมูลพื้นฐาน</h3>
 
-            <div
-                style="background: rgba(67, 97, 238, 0.1); border: 1px solid rgba(67, 97, 238, 0.3); border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
-                <i class="fas fa-magic" style="color: #4361ee; font-size: 1.2rem;"></i>
-                <div style="flex: 1;">
-                    <strong style="color: #4361ee; display: block; margin-bottom: 2px;">ต้องการตัวช่วยแบ่งทีม?</strong>
-                    <span
-                        style="font-size: 0.9rem; color: var(--text-secondary);">คุณสามารถใช้ระบบสุ่มทีมเพื่อจัดทีมก่อนเริ่มสร้างการแข่งขันได้</span>
+            <div class="team-helper-box">
+                <div class="team-helper-info">
+                    <i class="fas fa-magic team-helper-icon"></i>
+                    <div class="team-helper-text">
+                        <strong>ต้องการตัวช่วยแบ่งทีม?</strong>
+                        <span>คุณสามารถใช้ระบบสุ่มทีมเพื่อจัดทีมก่อนเริ่มสร้างการแข่งขันได้</span>
+                    </div>
                 </div>
-                <a href="{% url 'random_team_generator' %}" target="_blank" class="btn"
-                    style="background: #4361ee; color: white; padding: 6px 12px; font-size: 0.85rem;">
-                    <i class="fas fa-external-link-alt margin-right: 4px;"></i> เปิดโปรแกรมสุ่ม
+                <a href="{% url 'random_team_generator' %}" target="_blank" class="btn team-helper-btn">
+                    <i class="fas fa-external-link-alt"></i> เปิดโปรแกรมสุ่ม
                 </a>
             </div>
 
@@ -293,7 +292,71 @@
         background: #3a4160;
     }
 
+    .team-helper-box {
+        background: rgba(67, 97, 238, 0.1);
+        border: 1px solid rgba(67, 97, 238, 0.3);
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .team-helper-info {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .team-helper-icon {
+        color: #4361ee;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+    }
+
+    .team-helper-text strong {
+        color: #5c7cfa;
+        display: block;
+        margin-bottom: 3px;
+        font-size: 1rem;
+    }
+
+    .team-helper-text span {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        line-height: 1.45;
+        display: block;
+    }
+
+    .team-helper-btn {
+        width: auto !important;
+        flex-shrink: 0;
+        white-space: nowrap;
+        background: #4361ee;
+        color: #ffffff !important;
+        padding: 9px 16px;
+        font-size: 0.88rem;
+    }
+
+    .team-helper-btn:hover {
+        background: #3651d4;
+        transform: translateY(-1px);
+    }
+
     @media (max-width: 768px) {
+        .team-helper-box {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .team-helper-btn {
+            width: 100% !important;
+        }
+
         .form-row {
             grid-template-columns: 1fr;
         }

@@ -28,11 +28,11 @@ DEBUG = os.environ.get("DEBUG", "True").lower() in ("true", "1", "t", "yes")
  
 ALLOWED_HOSTS = os.environ.get(
     "DJANGO_ALLOWED_HOSTS", 
-    "127.0.0.1,localhost,postencephalitic-jennefer-curlily.ngrok-free.dev"
+    "127.0.0.1,localhost,.ngrok-free.app,.ngrok-free.dev,.ngrok.io"
 ).split(",")
 CSRF_TRUSTED_ORIGINS = os.environ.get(
     "CSRF_TRUSTED_ORIGINS", 
-    "http://localhost:8000,https://postencephalitic-jennefer-curlily.ngrok-free.dev"
+    "http://localhost:8000,https://*.ngrok-free.app,https://*.ngrok-free.dev,https://*.ngrok.io"
 ).split(",")
 
 # Render.com automatic hostname support
